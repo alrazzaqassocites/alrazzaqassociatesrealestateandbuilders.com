@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al Razzaq Associates</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#f4f4f4;
+}
+
+header{
+    background:#111;
+    color:gold;
+    padding:20px;
+    text-align:center;
+    position:relative;
+}
+
+.admin-icon{
+    position:absolute;
+    top:20px;
+    right:20px;
+    font-size:24px;
+    color:white;
+    cursor:pointer;
+}
+
+.admin-modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.admin-content{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    text-align:center;
+    width:300px;
+}
+
+.admin-content input{
+    width:90%;
+    padding:10px;
+    margin:10px 0;
+    font-size:16px;
+}
+
+.admin-content button{
+    padding:10px 20px;
+    margin-top:10px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+#addServiceBtn, #addAreaBtn{
+    position:fixed;
+    left:20px;
+    z-index:999;
+    padding:10px;
+    display:none;
+    cursor:pointer;
+}
+
+#addServiceBtn{ top:20px; }
+#addAreaBtn{ top:70px; }
+
+.services, .areas{
+    padding:40px;
+    text-align:center;
+}
+
+.services h2, .areas h2{
+    font-size:32px;
+    margin-bottom:30px;
+}
+
+.service-box, .area-box{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.box, .area-item{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+    position:relative;
+}
+
+.box:hover, .area-item:hover{
+    transform:translateY(-8px);
+}
+
+.box h3, .area-item h3{
+    color:#caa500;
+}
+
+/* Buttons under services */
+.service-buttons{
+    margin-top:15px;
+    display:flex;
+    justify-content:center;
+    gap:10px;
+}
+
+.service-buttons a{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    text-decoration:none;
+    color:white;
+    box-shadow:0 4px 10px rgba(0,0,0,0.3);
+    transition:0.3s;
+}
+
+.service-buttons a:hover{
+    transform:scale(1.1);
+}
+
+.whatsapp-btn{ background:#25D366; }
+.call-btn{ background:#007bff; }
+
+.service-buttons img{ width:22px; height:22px; }
+
+/* Areas section */
+.area-buttons{
+    margin-top:10px;
+    display:flex;
+    justify-content:center;
+    gap:10px;
+}
+.area-buttons button{
+    background:#ff0000;
+    border:none;
+    color:white;
+    padding:5px 10px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+/* Footer */
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:40px;
+}
+
+/* Floating buttons bottom-right (bigger size) */
+.floating-contact{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    z-index:999;
+}
+
+.floating-contact a{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 4px 12px rgba(0,0,0,0.3);
+    transition:0.3s;
+    text-decoration:none;
+}
+
+.floating-contact a:hover{
+    transform:scale(1.1);
+}
+
+.floating-contact a img{
+    width:28px;
+    height:28px;
+}
+.navbar{
+    margin-top:15px;
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.navbar a{
+    text-decoration:none;
+    color:white;
+    background:rgba(255,255,255,0.15);
+    padding:10px 20px;
+    border-radius:30px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.navbar a:hover{
+    background:gold;
+    color:black;
+    transform:translateY(-3px);
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>AL-RAZZAQ ASSOCIATES</h1>
+<p>REAL ESTATE & BUILDERS</p>
+<nav class="navbar">
+    <a href="#">🏠 Home</a>
+    <a href="#">👥 Our Team</a>
+    <a href="#">🏢 Properties</a>
+    <a href="#">📞 Contact Us</a>
+</nav>
+
+<div class="admin-icon" onclick="openAdminModal()">&#8942;</div>
+</header>
+
+<!-- Admin Modal -->
+<div class="admin-modal" id="adminModal">
+<div class="admin-content">
+<h3>Admin Login</h3>
+<input type="text" id="adminId" placeholder="Admin ID">
+<input type="password" id="adminPass" placeholder="Password">
+<br>
+<button onclick="adminLogin()">Login</button>
+<button onclick="closeAdminModal()">Cancel</button>
+</div>
+</div>
+
+<!-- Admin Add Buttons -->
+<button id="addServiceBtn" onclick="promptAddService()">Add Service</button>
+<button id="addAreaBtn" onclick="promptAddArea()">Add Area</button>
+<button id="logoutBtn" onclick="adminLogout()" style="display:none; position:fixed; left:20px; top:120px; z-index:999; padding:10px;">
+Logout
+</button>
+<!-- Area Covered -->
+<section class="areas">
+<h2>Areas Covered</h2>
+<div class="area-box" id="areaBox">
+<div class="area-item"><h3>Karachi</h3>
+<div class="area-buttons" style="display:none;"><button onclick="this.parentElement.parentElement.remove()">Remove</button></div>
+</div>
+
+<div class="area-item"><h3>Hyderabad</h3>
+<div class="area-buttons" style="display:none;">
+<button onclick="this.parentElement.parentElement.remove()">Remove</button>
+</div>
+</div>
+</section>
+
+<!-- Services Section -->
+<section class="services">
+<h2>Our Services</h2>
+<div class="service-box" id="serviceBox">
+
+<div class="box">
+<h3>Property Buying & Selling</h3>
+<p>Residential and commercial plots, houses and files buying and selling service.</p>
+<div class="service-buttons">
+<a href="https://wa.me/923063972839?text=Assalamualaikum%20mujhe%20Property%20Buying%20%26%20Selling%20ke%20bare%20me%20maloomat%20chahiye%20-%20Al%20Razzaq%20Associates" target="_blank" class="whatsapp-btn">
+<img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+</a>
+<a href="tel:+923063972839" class="call-btn">
+<img src="https://cdn-icons-png.flaticon.com/512/597/597177.png" alt="Call">
+</a>
+</div>
+</div>
+
+<div class="box">
+<h3>Real Estate Investment</h3>
+<p>Professional guidance for safe and profitable real estate investment.</p>
+<div class="service-buttons">
+<a href="https://wa.me/923063972839?text=Assalamualaikum%20mujhe%20Real%20Estate%20Investment%20ke%20bare%20me%20maloomat%20chahiye%20-%20Al%20Razzaq%20Associates" target="_blank" class="whatsapp-btn">
+<img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+</a>
+<a href="tel:+923063972839 class="call-btn">
+<img src="https://cdn-icons-png.flaticon.com/512/597/597177.png" alt="Call">
+</a>
+</div>
+</div>
+
+</div>
+</section>
+
+<footer>
+<p>© 2026 Al Razzaq Associates | All Rights Reserved</p>
+</footer>
+
+<!-- Floating WhatsApp + Call Buttons -->
+<div class="floating-contact">
+<a href="https://wa.me/923063972839" target="_blank" class="whatsapp-btn">
+<img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+</a>
+<a href="tel:+923063972839" class="call-btn">
+<img src="https://cdn-icons-png.flaticon.com/512/597/597177.png" alt="Call">
+</a>
+</div>
+
+<script>
+// Admin functions
+function openAdminModal(){ document.getElementById('adminModal').style.display='flex'; }
+function closeAdminModal(){ document.getElementById('adminModal').style.display='none'; }
+function adminLogin(){
+    var id=document.getElementById('adminId').value;
+    var pass=document.getElementById('adminPass').value;
+    if(id==='Admin' && pass==='123456'){
+        alert('Admin login successful!');
+        closeAdminModal();
+        showAdminOptions();
+    }else{ alert('Invalid ID or Password'); }
+}
+
+function showAdminOptions(){
+    document.querySelectorAll('.box').forEach(function(box){
+        if(!box.querySelector('.admin-options')){
+            var div=document.createElement('div');
+            div.className='admin-options';
+            var btn=document.createElement('button');
+            btn.innerText='Remove Service';
+            btn.onclick=function(){ box.remove(); }
+            div.appendChild(btn);
+            box.appendChild(div);
+        }
+    });
+    document.getElementById('addServiceBtn').style.display='block';
+    document.querySelectorAll('.area-item').forEach(function(area){ area.querySelector('.area-buttons').style.display='flex'; });
+    document.getElementById('addAreaBtn').style.display='block';
+    document.getElementById('logoutBtn').style.display='block';
+}
+
+// Add Service
+function addService(title,desc){
+    var serviceBox=document.getElementById('serviceBox');
+    var box=document.createElement('div');
+    box.className='box';
+    box.innerHTML=`<h3>${title}</h3><p>${desc}</p>
+    <div class="service-buttons">
+    <a href="https://wa.me/923063972839?text=Assalamualaikum%20mujhe%20${encodeURIComponent(title)}%20ke%20bare%20me%20maloomat%20chahiye%20-%20Al%20Razzaq%20Associates" target="_blank" class="whatsapp-btn">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp"></a>
+    <a href="tel:+923063972839" class="call-btn"><img src="https://cdn-icons-png.flaticon.com/512/597/597177.png" alt="Call"></a>
+    </div>`;
+    serviceBox.appendChild(box);
+    showAdminOptions();
+}
+function promptAddService(){ var t=prompt('Enter Service Title:'); if(!t) return; var d=prompt('Enter Service Description:'); if(!d) return; addService(t,d); }
+
+// Add Area
+function addArea(name){
+    var areaBox=document.getElementById('areaBox');
+    var area=document.createElement('div');
+    area.className='area-item';
+    area.innerHTML=`<h3>${name}</h3><div class="area-buttons"><button onclick="this.parentElement.parentElement.remove()">Remove</button></div>`;
+    areaBox.appendChild(area);
+    showAdminOptions();
+}
+function promptAddArea(){
+    var n=prompt('Enter Area Name:');
+    if(!n) return;
+    addArea(n);
+}
+function adminLogout(){
+
+    document.getElementById('addServiceBtn').style.display='none';
+    document.getElementById('addAreaBtn').style.display='none';
+    document.getElementById('logoutBtn').style.display='none';
+
+    document.querySelectorAll('.area-buttons').forEach(function(btn){
+        btn.style.display='none';
+    });
+
+    document.querySelectorAll('.admin-options').forEach(function(opt){
+        opt.remove();
+    });
+
+    alert('Logged Out Successfully');
+}
+</script>
+</body>
+</html>

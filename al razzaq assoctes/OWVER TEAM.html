@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AL RAZZAQ ASSOCIATES REAL  ESTATE</title>
+
+<style>
+body { 
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f4f4f4;
+    color: #333;
+    text-align:center;
+}
+
+header {
+    background: #000000;
+    color: gold;
+    padding: 20px;
+    text-align: center;
+}
+.top-pictures {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.top-pictures img {
+    width: 200px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 5px;
+    border: 2px solid white;
+}
+
+nav{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-top:15px;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    background:rgba(255,255,255,0.15);
+    padding:12px 22px;
+    border-radius:30px;
+    font-weight:bold;
+    font-size:15px;
+    transition:all 0.3s ease;
+    border:1px solid rgba(255,255,255,0.2);
+}
+
+nav a:hover{
+    background:gold;
+    color:black;
+    transform:translateY(-3px);
+    box-shadow:0 5px 15px rgba(255,215,0,0.4);
+}
+h1{
+margin-top:40px;
+}
+
+#adminDots{
+position:fixed;
+top:15px;
+left:15px;
+font-size:30px;
+cursor:pointer;
+}
+
+#search{
+padding:10px;
+width:250px;
+margin:20px;
+}
+.team-container{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:20px;
+padding:20px;
+}
+
+.team-card{
+background:white;
+padding:20px;
+width:80%;
+max-width:700px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.15);
+display:flex;
+align-items:center;
+gap:20px;
+text-align:left;
+position:relative;
+}
+.team-card:hover{
+transform:scale(1.05);
+}
+
+.team-card img{
+width:120px;
+height:150px;
+border-radius:5px;
+object-fit:cover;
+cursor:pointer;
+display:block;
+margin:auto;
+}
+.member-info{
+flex:1;
+}
+.menu{
+position:absolute;
+top:10px;
+right:10px;
+cursor:pointer;
+font-size:20px;
+}
+
+.menu-box{
+display:none;
+position:absolute;
+top:30px;
+right:10px;
+background:white;
+border:1px solid #ccc;
+}
+
+.menu-box button{
+display:block;
+width:100%;
+border:none;
+background:none;
+padding:8px;
+cursor:pointer;
+}
+
+.popup{
+display:none;
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+width:350px;
+z-index:999;
+}
+
+.popup input,
+.popup textarea{
+width:100%;
+padding:12px;
+margin:8px 0;
+border:1px solid #ccc;
+border-radius:8px;
+box-sizing:border-box;
+}
+
+.popup button{
+width:100%;
+padding:12px;
+background:black;
+color:gold;
+border:none;
+border-radius:8px;
+font-weight:bold;
+margin-top:10px;
+}
+.close{
+position:absolute;
+top:5px;
+right:10px;
+font-size:20px;
+cursor:pointer;
+}
+
+input,textarea{
+width:100%;
+padding:8px;
+margin:5px 0;
+}
+
+button{
+padding:8px 15px;
+margin-top:5px;
+cursor:pointer;
+}
+
+/* DARK MODE */
+
+.dark{
+background:#111;
+color:white;
+}
+
+.dark .team-card{
+background:#222;
+color:white;
+}
+
+/* IMAGE POPUP */
+
+#imgPopup{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.9);
+justify-content:center;
+align-items:center;
+}
+
+#imgPopup img{
+max-width:80%;
+max-height:80%;
+border-radius:10px;
+}
+
+footer{
+background:#333;
+color:white;
+padding:10px;
+}
+#darkBtn{
+position:fixed;
+right:20px;
+bottom:90px;
+width:55px;
+height:55px;
+background:#000;
+color:#fff;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:25px;
+cursor:move;
+z-index:9999;
+box-shadow:0 0 10px rgba(0,0,0,0.4);
+}
+
+#whatsappBtn{
+position:fixed;
+right:20px;
+bottom:20px;
+width:60px;
+height:60px;
+z-index:9999;
+}
+
+#whatsappBtn img{
+width:100%;
+height:100%;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+
+<h1>AL RAZZAQ ASSOCIATES REAL ESTATES & BUILDERS</h1>
+
+<nav class="navbar">
+    <a href="#">🏠 Home</a>
+    <a href="#">👥 Our Team</a>
+    <a href="#">🏢 Properties</a>
+    <a href="#">📞 Contact Us</a>
+</nav>
+</header>
+
+<div id="adminDots">⋮</div>
+
+<h1>Our Team</h1>
+
+<br>
+
+<div id="membersArea" class="team-container"></div>
+
+<!-- Floating Dark Mode Button -->
+<div id="darkBtn" onclick="toggleDark()">🌙</div>
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/923063972839" target="_blank" id="whatsappBtn">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png">
+</a>
+
+<!-- LOGIN POPUP -->
+<div class="popup" id="loginBox">
+<span class="close" onclick="closeLogin()">❌</span>
+<h3>Admin Login</h3>
+<input id="adminID" placeholder="ID">
+<input id="adminPass" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+</div>
+
+
+
+<!-- LOGIN POPUP -->
+
+<div class="popup" id="loginBox">
+<span class="close" onclick="closeLogin()">❌</span>
+<h3>Admin Login</h3>
+<input id="adminID" placeholder="ID">
+<input id="adminPass" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+</div>
+
+<!-- ADMIN PANEL -->
+
+<div class="popup" id="adminPanel">
+<span class="close" onclick="closeAdmin()">❌</span>
+<h3>Add Team Member</h3>
+
+<input id="name" placeholder="Name">
+<input id="position" placeholder="Position">
+<textarea id="bio" placeholder="Bio"></textarea>
+
+<input type="number" id="photoOrder" placeholder="Member Number">
+
+<input type="file" id="photo">
+
+<button onclick="addMember()">Add Member</button>
+<button onclick="logout()">Logout</button>
+
+</div>
+
+<!-- IMAGE POPUP -->
+
+<div id="imgPopup" onclick="closeImg()">
+<img id="popupImg">
+</div>
+
+<script>
+
+const adminUser="admin";
+const adminPassword="admin123";
+
+let isAdmin=false;
+
+let members=JSON.parse(localStorage.getItem("members")) || [];
+
+document.getElementById("adminDots").onclick=function(){
+document.getElementById("loginBox").style.display="block";
+};
+
+function closeLogin(){
+document.getElementById("loginBox").style.display="none";
+}
+
+function closeAdmin(){
+document.getElementById("adminPanel").style.display="none";
+}
+
+function login(){
+
+let id=document.getElementById("adminID").value;
+let pass=document.getElementById("adminPass").value;
+
+if(id===adminUser && pass===adminPassword){
+
+document.getElementById("loginBox").style.display="none";
+document.getElementById("adminPanel").style.display="block";
+
+isAdmin=true;
+
+showMembers();
+
+}else{
+
+alert("Wrong Login");
+
+}
+
+}
+
+function logout(){
+
+document.getElementById("adminPanel").style.display="none";
+
+isAdmin=false;
+
+showMembers();
+
+}
+
+function addMember(){
+
+let name=document.getElementById("name").value.trim();
+let position=document.getElementById("position").value.trim();
+let bio=document.getElementById("bio").value.trim();
+let photoOrder=document.getElementById("photoOrder").value;
+let file=document.getElementById("photo").files[0];
+
+if(name==="" || position==="" || bio===""){
+alert("Please fill all fields");
+return;
+}
+
+if(!file){
+alert("Please select image");
+return;
+}
+
+let reader=new FileReader();
+
+reader.onload=function(){
+
+members.push({
+name:name,
+position:position,
+bio:bio,
+photo:reader.result,
+order:Number(photoOrder)
+});
+
+localStorage.setItem("members",JSON.stringify(members));
+
+showMembers();
+
+alert("Member Added Successfully");
+
+};
+
+reader.readAsDataURL(file);
+
+}
+    
+function deleteMember(i){
+
+if(!isAdmin) return;
+
+if(confirm("Delete Member?")){
+
+members.splice(i,1);
+
+localStorage.setItem("members",JSON.stringify(members));
+
+showMembers();
+
+}
+
+}
+
+function editMember(i){
+
+if(!isAdmin) return;
+
+let name=prompt("Edit Name",members[i].name);
+let position=prompt("Edit Position",members[i].position);
+let bio=prompt("Edit Bio",members[i].bio);
+
+members[i].name=name;
+members[i].position=position;
+members[i].bio=bio;
+
+localStorage.setItem("members",JSON.stringify(members));
+
+showMembers();
+
+}
+
+function toggleMenu(i){
+
+if(!isAdmin) return;
+
+let box=document.getElementById("menu"+i);
+
+box.style.display=box.style.display==="block"?"none":"block";
+
+}
+
+function showMembers(){
+members.sort((a,b)=>a.order-b.order);
+let container=document.getElementById("membersArea");
+
+container.innerHTML="";
+
+members.forEach((m,i)=>{
+
+container.innerHTML+=`
+
+<div class="team-card">
+
+${isAdmin?`
+
+<div class="menu" onclick="toggleMenu(${i})">⋮</div>
+
+<div class="menu-box" id="menu${i}">
+<button onclick="editMember(${i})">Edit</button>
+<button onclick="deleteMember(${i})">Delete</button>
+</div>
+
+`:''}
+
+<img src="${m.photo}" onclick="openImg('${m.photo}')">
+
+<div class="member-info">
+
+${isAdmin ? `<h4>Member No: ${m.order}</h4>` : ''}
+
+<h3>${m.name}</h3>
+
+<b>${m.position}</b>
+
+<p>${m.bio}</p>
+
+</div>
+`;
+
+});
+
+document.getElementById("memberCount").innerText="Total Team Members : "+members.length;
+
+}
+
+
+function toggleDark(){
+
+document.body.classList.toggle("dark");
+
+}
+
+function openImg(src){
+
+document.getElementById("imgPopup").style.display="flex";
+
+document.getElementById("popupImg").src=src;
+
+}
+
+function closeImg(){
+
+document.getElementById("imgPopup").style.display="none";
+
+}
+
+showMembers();
+// Draggable Dark Mode Button
+
+let darkBtn = document.getElementById("darkBtn");
+
+let isDragging = false;
+
+darkBtn.addEventListener("mousedown", function(){
+    isDragging = true;
+});
+
+document.addEventListener("mousemove", function(e){
+    if(!isDragging) return;
+
+    darkBtn.style.left = e.pageX - 25 + "px";
+    darkBtn.style.top = e.pageY - 25 + "px";
+    darkBtn.style.right = "auto";
+    darkBtn.style.bottom = "auto";
+});
+
+document.addEventListener("mouseup", function(){
+    isDragging = false;
+});
+</script>
+
+<footer>
+
+<p>© 2026 Al Razzaq Associates</p>
+
+</footer>
+
+</body>
+</html>
